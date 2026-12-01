@@ -44,19 +44,27 @@ def hand_value(hand):
 
 #Looks at dealers upcard and determines, based on probability, the percent chance of dealer busting with the upcard.
 #Based on that probability, the strategy decides to hit or stand depending on your card value and dealer_upcard
-def player_should_hit(hand, dealer_upcard, stand_on):
+def player_should_hit(hand, dealer_upcard, stand_on,upCard):
     total = hand_value(hand)
-    #If bust, dont hit
-    if total > 21:
-        return False
-    #If not at stand_on value, hit
-    if total < stand_on:
-        return True
-    #If not at stand_on value, but total is >=17 and dealer upcard is at least a 7, hit
-    return dealer_upcard > 6 and total<17
+    if(upCard):
+        #If bust, dont hit
+        if total > 21:
+            return False
+        #If not at stand_on value, hit
+        if total < stand_on:
+            return True
+        #If not at stand_on value, but total is >=17 and dealer upcard is at least a 7, hit
+        return dealer_upcard > 6 and total<17
+    else:
+        #If bust, dont hit
+        if total > 21:
+            return False
+        #If not at stand_on value, hit
+        if total < stand_on:
+            return True
 
 #Play one hand and return net profint per 1-unit initial stake
-def play_hand(deck,stand_on=17):
+def play_hand(deck,stand_on=17,useUC=False):
     #Deal hand
     player=[deck.pop()]
     dealer=[deck.pop()]
@@ -74,7 +82,7 @@ def play_hand(deck,stand_on=17):
         return 1.0
 
     #Player turn
-    while player_should_hit(player, dealer[0], stand_on):
+    while player_should_hit(player, dealer[0], stand_on,useUC):
         extra_hit = (dealer[0] > 6 and hand_value(player) >= stand_on)
         player.append(deck.pop())
         if hand_value(player) > 21:
@@ -95,7 +103,7 @@ def play_hand(deck,stand_on=17):
     return 0.0
 
 #Run a full simulation (eg play # of hands with a given strategy and calculate results)
-def simulate(n_trials=N_TRIALS, stand_on=STAND_ON, seed=SEED):
+def simulate(n_trials=N_TRIALS, stand_on=STAND_ON, seed=SEED,useUpCard=True):
     """Run independent hands and summarize results for this policy."""
     if not isinstance(n_trials, int) or n_trials < 2:
         raise ValueError("n_trials must be an integer of at least 2.")
@@ -110,7 +118,7 @@ def simulate(n_trials=N_TRIALS, stand_on=STAND_ON, seed=SEED):
 
     for _ in range(n_trials):
         deck = make_deck(rng)
-        profit = play_hand(deck, stand_on)
+        profit = play_hand(deck, stand_on,useUpCard)
 
         if profit > 0:
             wins += 1
@@ -155,10 +163,18 @@ def main():
     stats=[]    
     sOn=3
     i=0
+    useUCtemp=int(input("Would you like to use dealer upcard strategy? Y=1/n=0: "))
+    if useUCtemp==0:
+        useUPCARD=False
+    elif useUCtemp==1:
+        useUPCARD=True
+    else:
+        useUPCARD=False
+
     if seed ==0:
                  seed=SEED
     while sOn<21:
-        stats.append(simulate(N_TRIALS,sOn,seed))
+        stats.append(simulate(N_TRIALS,sOn,seed,useUPCARD))
         if showVals==1:
             print()
             print("-----NEXT SIM-----")
