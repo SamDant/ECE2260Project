@@ -17,7 +17,7 @@ plot.tight_layout()
 
 
 plot.savefig("blackJack_winRatexStandOn.png")
-plot.show()
+plot.close()
 
 #plot 2 for blackjack_results.csv
 
@@ -33,7 +33,25 @@ plot.tight_layout()
 
 
 plot.savefig("blackJack_winRatexMeanProfit.png")
-plot.show()
+plot.close()
+
+#plot for blacJack_results_withUpcard.csv
+
+df3=pd.read_csv("blackJack_results_withUpcard.csv")
+
+plot.figure(figsize=(10,8))
+plot.bar(df3["stand_on"],df3["mean_profit"],color="steelblue")
+
+seed=df3["seed"]
+
+plot.title("Player Mean Profit by Hand Value to Stand with Upcard strategy & given seed: "+str(seed[0]))
+plot.xlabel("Stand On")
+plot.ylabel("Mean Profit (Given 1 unit initial stake)")
+plot.tight_layout()
+
+
+plot.savefig("blackJack_winRatexMeanProfitWithUpcard.png")
+plot.close()
 
 #plot for dealer_bust_rates.csv
 
@@ -48,4 +66,4 @@ plot.ylabel("Dealer Bust Rate (%)")
 plot.tight_layout()
 
 plot.savefig("dealerBustRatexDealerUpCard.png")
-plot.show()
+plot.close()

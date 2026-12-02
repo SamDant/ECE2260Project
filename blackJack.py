@@ -194,8 +194,12 @@ def main():
         i += 1
 
     print("The interval measures sampling uncertainty under this model.")
-    pd.DataFrame(stats).to_csv("blackjack_results.csv", index=False)
-    print("Saved results to blackjack_results.csv")
+    if useUPCARD:
+        pd.DataFrame(stats).to_csv("blackJack_results_withUpcard.csv",index=False)
+        print("Saved results to blackjack_results_withUpcard.csv")
+    else:
+        pd.DataFrame(stats).to_csv("blackjack_results.csv", index=False)
+        print("Saved results to blackjack_results.csv")
 
 if __name__ == "__main__":
     main()
